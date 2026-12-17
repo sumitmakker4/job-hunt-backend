@@ -109,8 +109,7 @@ Put them in `.env` and restart. In the app, **Find jobs → Sources** shows whic
 
 ## Configuration
 
-Every setting lives in `.env` (or the host's environment variables). See
-[`.env.example`](.env.example) for the full list with explanations.
+Every setting lives in `.env` (or the host's environment variables). All of them are optional:
 
 | Variable | Default | |
 |---|---|---|
@@ -128,7 +127,7 @@ Every setting lives in `.env` (or the host's environment variables). See
 1. **Database:** create a free project on [Neon](https://neon.tech) in the region closest to you, and copy its
    connection string (`postgresql://…?sslmode=require`).
 2. **API:** on [Render](https://render.com), **New + → Blueprint** → pick this repo. It reads `render.yaml` and
-   creates **job-hunt-api** (Docker). Fill in `DATABASE_URL` and any API keys.
+   creates **job-hunt-backend** (Docker). Fill in `DATABASE_URL` and any API keys.
 3. **Your account:** create it in the Neon database from your computer:
    ```bash
    DATABASE_URL='postgresql://…' docker compose run --rm api python -m app.manage create-user --admin
@@ -142,8 +141,8 @@ so nothing is lost. Change `region` in `render.yaml` if Singapore isn't close to
 ### Your own server
 
 ```bash
-docker build -t job-hunt-api .
-docker run -d --env-file .env -p 8010:8010 job-hunt-api
+docker build -t job-hunt-backend .
+docker run -d --env-file .env -p 8010:8010 job-hunt-backend
 ```
 
 Set `DATABASE_URL` to your Postgres, and `COOKIE_SECURE=true` when the site is served over https.

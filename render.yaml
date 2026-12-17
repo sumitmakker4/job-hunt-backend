@@ -3,7 +3,7 @@
 # Pick the region closest to you and your database (oregon, ohio, virginia, frankfurt, singapore).
 services:
   - type: web
-    name: job-hunt-api
+    name: job-hunt-backend
     runtime: docker
     plan: free
     region: singapore
