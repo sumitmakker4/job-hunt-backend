@@ -1,0 +1,9 @@
+# settings and secrets (only .env.example is shared)
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+jobs.db*
+private/

@@ -1,0 +1,41 @@
+# Backend API + its Postgres database:   docker compose up --build   ->  http://localhost:8010
+# Settings come from .env (copy .env.example). Code changes reload automatically.
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: jobhunt
+      POSTGRES_PASSWORD: jobhunt
+      POSTGRES_DB: jobhunt
+    volumes:
+      - jobhunt_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobhunt -d jobhunt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    restart: unless-stopped
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8010 --reload
+    ports:
+      - "8010:8010"
+    env_file:
+      - .env
+    environment:
+      # the local Postgres above, unless DATABASE_URL is set (in .env, or in front of the command)
+      DATABASE_URL: ${DATABASE_URL:-postgresql://jobhunt:jobhunt@postgres:5432/jobhunt}
+    # public DNS for hosted databases (some home/office DNS can't look up e.g. Neon's addresses)
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    volumes:
+      - ./app:/app/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  jobhunt_postgres_data:

@@ -1,0 +1,25 @@
+# Render Blueprint: New + > Blueprint > pick this repo. Free plan, no card needed.
+# The API (Docker). The frontend is a separate repo/service (job-hunt-frontend).
+# Pick the region closest to you and your database (oregon, ohio, virginia, frankfurt, singapore).
+services:
+  - type: web
+    name: job-hunt-api
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL        # Postgres connection string, e.g. Neon (postgresql://...?sslmode=require)
+        sync: false
+      - key: RAPIDAPI_KEY        # JSearch key (optional)
+        sync: false
+      - key: ADZUNA_APP_ID       # optional
+        sync: false
+      - key: ADZUNA_APP_KEY      # optional
+        sync: false
+      - key: DEFAULT_COUNTRY     # optional, e.g. US, GB, IN, DE
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: JSEARCH_USER_LIMIT
+        value: "60"
